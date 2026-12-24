@@ -6,8 +6,10 @@
 ## 快速开始
 
 1. 在 Winc 中启用「插件」和「语言服务器」模块。
-2. 打开「设置 → 插件 → 添加插件」，选择 `winc-slint.zip` 或 [plugins/slint](plugins/slint) 目录。
-   启用插件并按需允许运行 `slint-lsp` 和 `slint-viewer`。
+2. 打开「设置 → 插件 → 添加插件」，输入 Git 地址 `https://github.com/Adamska1008/winc-slint.git`，
+   或选择本地 [plugins/slint](plugins/slint) 目录或打包好的 `winc-slint.zip`。
+   若已安装试用版 `local.slint`，先停用它，再启用 `adamska1008.slint`，避免重复注册 Slint。
+   按需允许运行 `slint-lsp` 和 `slint-viewer`。
 3. 打开 [demo.slint](examples/demo.slint)。状态栏应显示 Slint。点击标签栏的预览图标，
    再点预览窗口中的 **Increment**。修改按钮文字并保存，窗口应自动刷新。
 
@@ -50,4 +52,4 @@ python tests/check.py
 - 从 `root.count` 的 `count` 跳转到属性声明。
 - 将 `width` 改成 `bad-width`，应看到未知属性诊断。撤销后诊断应消失。
 
-当前插件 ID 为 `local.slint`，供本地使用。发布前需确定唯一 ID。插件采用 [MIT 许可](plugins/slint/LICENSE)。
+插件 ID 为 `adamska1008.slint`，采用 [MIT 许可](plugins/slint/LICENSE)。

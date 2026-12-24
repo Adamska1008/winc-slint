@@ -70,6 +70,7 @@ def check_snippets(folder, catalog):
 
 def main():
     manifest = read_json(PLUGIN / "plugin.json")
+    assert manifest["id"] == "adamska1008.slint", "Plugin ID must match the registry entry"
     contributions = manifest["contributes"]
     language, = contributions["languages"]
     server, = contributions["languageServers"]
