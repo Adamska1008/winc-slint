@@ -1,0 +1,5 @@
+{
+  "plugin.description": "Slint syntax highlighting, snippets, language server integration and live preview.",
+  "command.preview": "Slint: Preview File",
+  "viewer.missing": "Download slint-viewer from Slint releases, add it to PATH and restart Winc."
+}

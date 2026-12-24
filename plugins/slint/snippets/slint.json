@@ -1,0 +1,106 @@
+{
+  "Application window": {
+    "prefix": "slwin",
+    "description": "Export a window component",
+    "body": [
+      "export component ${1:AppWindow} inherits Window {",
+      "    title: \"${2:My App}\";",
+      "    width: ${3:480px};",
+      "    height: ${4:320px};",
+      "    $0",
+      "}"
+    ]
+  },
+  "Component": {
+    "prefix": "slcomp",
+    "description": "Define a reusable component",
+    "body": [
+      "component ${1:Card} inherits ${2:Rectangle} {",
+      "    $0",
+      "}"
+    ]
+  },
+  "Import widgets": {
+    "prefix": "slimport",
+    "description": "Import standard widgets",
+    "body": "import { ${1:Button} } from \"std-widgets.slint\";$0"
+  },
+  "Property": {
+    "prefix": "slprop",
+    "description": "Declare a typed property with a default value",
+    "body": "${1:in-out} property <${2:int}> ${3:count}: ${4:0};$0"
+  },
+  "Callback": {
+    "prefix": "slcb",
+    "description": "Declare a callback",
+    "body": "callback ${1:accepted}($2);$0"
+  },
+  "Function": {
+    "prefix": "slfn",
+    "description": "Declare a function with a body",
+    "body": [
+      "function ${1:update}($2) {",
+      "    $0",
+      "}"
+    ]
+  },
+  "Vertical layout": {
+    "prefix": "slcol",
+    "description": "Stack elements vertically",
+    "body": [
+      "VerticalLayout {",
+      "    spacing: ${1:8px};",
+      "    $0",
+      "}"
+    ]
+  },
+  "Horizontal layout": {
+    "prefix": "slrow",
+    "description": "Arrange elements horizontally",
+    "body": [
+      "HorizontalLayout {",
+      "    spacing: ${1:8px};",
+      "    $0",
+      "}"
+    ]
+  },
+  "Text": {
+    "prefix": "sltext",
+    "description": "Display a text label",
+    "body": [
+      "Text {",
+      "    text: \"${1:Hello, Slint!}\";",
+      "    $0",
+      "}"
+    ]
+  },
+  "Button": {
+    "prefix": "slbtn",
+    "description": "Add a Button with a handler (import Button from std-widgets.slint)",
+    "body": [
+      "Button {",
+      "    text: \"${1:OK}\";",
+      "    clicked => { $0 }",
+      "}"
+    ]
+  },
+  "Conditional element": {
+    "prefix": "slif",
+    "description": "Show an element conditionally",
+    "body": [
+      "if ${1:true}: ${2:Rectangle} {",
+      "    $0",
+      "}"
+    ]
+  },
+  "Repeated elements": {
+    "prefix": "slfor",
+    "description": "Display one text element per model row",
+    "body": [
+      "for item in ${1:[\"One\", \"Two\"]}: Text {",
+      "    text: item;",
+      "    $0",
+      "}"
+    ]
+  }
+}

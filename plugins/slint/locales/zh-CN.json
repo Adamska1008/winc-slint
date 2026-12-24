@@ -1,0 +1,5 @@
+{
+  "plugin.description": "为 Slint 提供语法高亮、代码片段、语言服务器支持和实时预览。",
+  "command.preview": "Slint：预览当前文件",
+  "viewer.missing": "请从 Slint 发布页下载 slint-viewer，将其所在目录加入 PATH，然后重启 Winc。"
+}

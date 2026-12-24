@@ -1,0 +1,23 @@
+import { Button } from "std-widgets.slint";
+
+export component Demo inherits Window {
+    title: "Slint for Winc";
+    width: 320px;
+    height: 160px;
+    in-out property <int> count: 0;
+
+    VerticalLayout {
+        padding: 20px;
+        spacing: 12px;
+
+        Text {
+            text: "Count: \{root.count}";
+            horizontal-alignment: center;
+        }
+
+        Button {
+            text: "Increment";
+            clicked => { root.count += 1; }
+        }
+    }
+}

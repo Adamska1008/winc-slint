@@ -1,0 +1,60 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "local.slint",
+  "name": "Slint for Winc",
+  "description": "%plugin.description%",
+  "version": "0.1.0",
+  "winc": ">=0.3.1030,<0.4.0",
+  "license": "MIT",
+  "permissions": [
+    { "kind": "process", "command": "slint-lsp" },
+    { "kind": "process", "command": "slint-viewer", "args": ["--auto-reload"] }
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "slint",
+        "name": "Slint",
+        "extensions": ["slint"],
+        "grammar": "grammars/slint.syntax"
+      }
+    ],
+    "languageServers": [
+      { "language": "slint", "command": "slint-lsp" }
+    ],
+    "snippets": [
+      { "language": "slint", "path": "snippets/slint.json" }
+    ],
+    "commands": [
+      {
+        "id": "preview",
+        "title": "%command.preview%",
+        "command": "slint-viewer",
+        "shell": false,
+        "args": ["--auto-reload", "${file:path}"],
+        "cwd": "${file:dir}",
+        "in": "background",
+        "save": "file",
+        "when": { "languages": ["slint"], "extensions": ["slint"], "remote": false },
+        "requires": [
+          {
+            "program": "slint-viewer",
+            "message": "%viewer.missing%",
+            "url": "https://github.com/slint-ui/slint/releases/latest"
+          }
+        ]
+      }
+    ],
+    "buttons": [
+      {
+        "command": "preview",
+        "where": "tabBar",
+        "title": "%command.preview%",
+        "icon": "winc:preview",
+        "when": { "languages": ["slint"], "extensions": ["slint"], "remote": false }
+      }
+    ]
+  }
+}
