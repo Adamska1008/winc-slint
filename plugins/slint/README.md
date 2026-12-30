@@ -16,8 +16,13 @@ and allow the corresponding process when prompted. Each tool works independently
   completion, diagnostics, hover information, go to definition and formatting.
 - **Preview** — Open a local `.slint` file and use the preview icon on the tab bar or
   run **Slint: Preview File**. This saves the file and starts `slint-viewer --auto-reload`
-  in a separate window. Save to refresh. Close the window to stop.
+  in a separate window. Save to refresh.
   The viewer defaults to the last exported component. Preview is hidden for remote projects.
+
+Click the icon again or close the preview window to stop. If you switch to another
+`.slint` file in the same Winc window while a preview is running, the first click
+stops the previous preview. Click again to preview the new file.
+Winc stops the preview after one hour. Click the icon to restart it.
 
 If a tool fails to start, check that the status bar shows Slint, verify the module
 and permissions and run `slint-lsp --version` or `slint-viewer --version` in a terminal.

@@ -1,7 +1,7 @@
 # Slint for Winc
 
 为 Winc 添加 Slint 语法高亮、12 个代码片段、语言服务器和独立窗口预览。
-支持 Winc 0.3.1030 至 0.4.0 之前的版本。
+最低要求为 Winc 0.3.1030。
 
 ## 快速开始
 
@@ -12,6 +12,10 @@
    按需允许运行 `slint-lsp` 和 `slint-viewer`。
 3. 打开 [demo.slint](examples/demo.slint)。状态栏应显示 Slint。点击标签栏的预览图标，
    再点预览窗口中的 **Increment**。修改按钮文字并保存，窗口应自动刷新。
+
+Winc 会在预览运行一小时后自动停止它，点击预览图标即可重新启动。
+同一窗口内切换到另一个 `.slint` 文件时，若原预览仍在运行，第一次点击图标会停止原预览，
+再次点击才会预览当前文件。
 
 仅语法高亮和片段无需额外程序。补全、诊断等功能需要 `slint-lsp`，预览需要 `slint-viewer`。
 可从 [Slint Releases](https://github.com/slint-ui/slint/releases/latest) 下载对应平台的工具，

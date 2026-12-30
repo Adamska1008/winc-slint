@@ -37,6 +37,22 @@ def check_archive(folder):
             assert package.read(name) == path.read_bytes(), name
 
 
+def check_highlight_words(grammar):
+    groups = {}
+    group = None
+    for line in grammar.read_text(encoding="utf-8").splitlines():
+        words = line.partition("#")[0].split()
+        if not words:
+            continue
+        if not line[0].isspace():
+            group = words[1] if words[0] == "keywords" else None
+        elif group:
+            groups.update(dict.fromkeys(words, group))
+    assert groups.get("let") == "keyword"
+    for name in ("keys", "styled-text", "styled_text"):
+        assert groups.get(name) == "type", name
+
+
 def expand(snippet):
     # This catalog uses only numbered stops and plain defaults.
     body = snippet["body"]
@@ -71,6 +87,7 @@ def check_snippets(folder, catalog):
 def main():
     manifest = read_json(PLUGIN / "plugin.json")
     assert manifest["id"] == "adamska1008.slint", "Plugin ID must match the registry entry"
+    assert manifest["winc"] == ">=0.3.1030", "Keep only the minimum Winc version"
     contributions = manifest["contributes"]
     language, = contributions["languages"]
     server, = contributions["languageServers"]
@@ -79,6 +96,7 @@ def main():
     button, = contributions["buttons"]
     assert language["id"] == server["language"] == catalog["language"] == "slint"
     assert "slint" in language["extensions"]
+    check_highlight_words(PLUGIN / language["grammar"])
     assert server["command"] == "slint-lsp"
     assert preview["command"] == "slint-viewer" and preview["shell"] is False
     assert preview["args"] == ["--auto-reload", "${file:path}"]

@@ -10,12 +10,13 @@ indent-unit "    "
 keywords keyword
   import from as export component inherits global struct enum interface implement
   property in out in-out in_out private public protected callback function pure
-  changed animate states transitions when if else for return
+  changed animate states transitions when if else for let return
 keywords builtin
   true false root self parent
 keywords type
   int float bool string color brush image duration angle length physical-length
   physical_length percent easing relative-font-size relative_font_size
+  keys styled-text styled_text
 
 role word after component inherits global struct enum interface implement -> type
 role word after callback function -> function
